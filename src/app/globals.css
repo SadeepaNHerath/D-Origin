@@ -1,26 +1,63 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-paper: #faf6ee;
+  --bg-card: #fffdf8;
+  --ink-primary: #1f2421;
+  --ink-muted: #5b615c;
+  --chalkboard: #1e3a2f;
+  --chalkboard-deep: #132820;
+  --terracotta: #c85a32;
+  --gold-vintage: #d4a34f;
+  --border-vintage: #e2d9c5;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: var(--bg-paper);
+  --color-card: var(--bg-card);
+  --color-ink: var(--ink-primary);
+  --color-muted: var(--ink-muted);
+  --color-chalkboard: var(--chalkboard);
+  --color-chalkboard-deep: var(--chalkboard-deep);
+  --color-terracotta: var(--terracotta);
+  --color-gold: var(--gold-vintage);
+  --color-vintage-border: var(--border-vintage);
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-hand: var(--font-caveat), cursive;
+  --font-mono: var(--font-jetbrains), monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-paper);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Subtle exercise-book ruled line background for nostalgic sections */
+.ruled-paper {
+  background-color: #fffdf8;
+  background-image:
+    linear-gradient(90deg, transparent 44px, rgba(200, 90, 50, 0.2) 44px, rgba(200, 90, 50, 0.2) 46px, transparent 46px),
+    linear-gradient(#eee6d5 1px, transparent 1px);
+  background-size: 100% 100%, 100% 32px;
+}
+
+/* Chalkboard subtle texture */
+.chalkboard-surface {
+  background-color: #1e3a2f;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 80% 75%, rgba(212, 163, 79, 0.07) 0%, transparent 45%);
+}
+
+/* Subtle dot grid for vintage yearbook cards */
+.halftone-dots {
+  background-image: radial-gradient(rgba(30, 58, 47, 0.12) 1px, transparent 1px);
+  background-size: 14px 14px;
 }
