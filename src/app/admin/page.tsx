@@ -32,16 +32,16 @@ export default function AdminPage() {
       } catch {
         setAuthenticated(false);
       }
-    })();
 
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        setHistory(JSON.parse(raw) as ParticipantTicket[]);
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          setHistory(JSON.parse(raw) as ParticipantTicket[]);
+        }
+      } catch {
+        // Ignore malformed localStorage
       }
-    } catch {
-      // Ignore malformed localStorage
-    }
+    })();
   }, []);
 
   const persistHistory = (next: ParticipantTicket[]) => {

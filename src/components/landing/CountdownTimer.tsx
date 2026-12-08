@@ -33,11 +33,16 @@ export function CountdownTimer() {
   const [timeLeft, setTimeLeft] = useState<TimeLeft | null>(null);
 
   useEffect(() => {
-    setTimeLeft(calculateTimeLeft());
+    const initialTimer = setTimeout(() => {
+      setTimeLeft(calculateTimeLeft());
+    }, 0);
     const interval = setInterval(() => {
       setTimeLeft(calculateTimeLeft());
     }, 1000);
-    return () => clearInterval(interval);
+    return () => {
+      clearTimeout(initialTimer);
+      clearInterval(interval);
+    };
   }, []);
 
   if (timeLeft?.isLive) {
